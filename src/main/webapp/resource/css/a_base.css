@@ -1,0 +1,116 @@
+@charset "utf-8"; 
+
+/*font*/
+/* @font-face {
+    font-family: 'NotoSans';
+    font-style: normal;
+    font-weight: 400;
+    src:local(※), url(../font/NotoSansKR-Regular.woff2) format('woff2'),
+    url(../font/NotoSansKR-Regular.woff) format('woff'), 
+    url(../font/NotoSansKR-Regular.otf) format('opentype');
+}    
+@font-face {
+    font-family: 'NotoSans';
+    font-style: normal;
+    font-weight: 300;
+    src:local(※), url(../font/NotoSansKR-Thin.woff2) format('woff2'),
+    url(../font/NotoSansKR-Thin.woff) format('woff'), 
+    url(../font/NotoSansKR-Thin.otf) format('opentype');
+}
+@font-face {
+    font-family: 'NotoSans';
+    font-style: normal;
+    font-weight: 700;
+    src:local(※), url(../font/NotoSansKR-Bold.woff2) format('woff2'),
+    url(../font/NotoSansKR-Bold.woff) format('woff'), 
+    url(../font/NotoSansKR-Bold.otf) format('opentype');
+} 
+@font-face {
+    font-family: 'NotoSans';
+    font-style: normal;
+    font-weight: 400;
+    src:local(※), url(../font/Roboto-Regular.woff2) format('woff2'),
+    url(../font/Roboto-Regular.woff) format('woff'), 
+    url(../font/Roboto-Regular.otf) format('opentype');
+    unicode-range: U+0020-007E;
+} 
+@font-face {
+    font-family: 'NotoSans';
+    font-style: normal;
+    font-weight: 700;
+    src:local(※), url(../font/Roboto-Bold.woff2) format('woff2'),
+    url(../font/Roboto-Bold.woff.woff) format('woff'), 
+    url(../font/Roboto-Bold.otf.otf) format('opentype');
+    unicode-range: U+0020-007E;
+}  */
+
+/*Reset*/
+*{box-sizing: border-box;}
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video, select {margin: 0; padding: 0; border: 0; font: inherit; vertical-align: baseline;}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,footer, header, main, nav, section {display: block;}
+ul, ol {list-style: none;}
+table {width:100%; border-collapse: collapse; border-spacing: 0; table-layout:fixed; text-align:center;}
+th{font-weight:normal;}
+td{vertical-align:middle;}
+a{color: inherit; text-decoration: none; cursor:pointer;}
+em{font-style:normal;}
+button{cursor: pointer; border: 0; overflow: hidden; white-space: nowrap; background-color: transparent; font: inherit;}
+mark{background:none;}
+input, select, textarea{-webkit-border-radius: 0; border: 1px solid #c2c2c2; padding:3px 5px; font: inherit; vertical-align: middle;}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus,input:-webkit-autofill:active{-webkit-box-shadow: 0 0 0px 1000px white inset !important;}
+input[type="search"]{-webkit-appearance: none;}
+input[type="radio"]{margin:0;}
+:focus{outline:1px dotted #000 !important;}
+::-webkit-scrollbar{width: 8px;}
+::-webkit-scrollbar-track{background-color:#f1f1f1;}
+::-webkit-scrollbar-thumb{background-color:#9296a0; border-radius: 15px; width:3px !important;}
+::-webkit-scrollbar-thumb:hover{background: #555;}
+::-webkit-scrollbar-button:start:decrement{display:block; width:16px; height:16px; background:#f0f0f0 /* url(../images/scroll_bg.png)no-repeat */ -3px 0;}
+::-webkit-scrollbar-button:end:increment{width:16px; height:16px; background:#f0f0f0 /* url(../images/scroll_bg.png)no-repeat */ -20px 0;}
+
+html{width:100%; height:100%; overflow-x:hidden; font-size:10px;}
+body{height:100%; font-family: 'NotoSans', sans-serif; font-weight:400; font-size:1.5rem; color:#000; letter-spacing: -0.04em;}
+
+/*Common*/
+.fl{float:left !important;}
+.fr{float:right !important;}
+.al{text-align:left !important;}
+.ar{text-align:right !important;}
+.ac{text-align:center !important;}
+.mt0{margin-top:0px !important;}
+.mt10{margin-top:10px !important;}
+.mt15{margin-top:15px !important;}
+.mt20{margin-top:20px !important;}
+.mt30{margin-top:30px !important;}
+.mt35{margin-top:30px !important;}
+.mt40{margin-top:40px !important;}
+.hidden, thead.ir, caption{position:absolute; width: 1px; height: 1px; overflow: hidden; margin: -1px; clip: rect(0,0,0,0);}
+caption{position:initial;}
+/* caption{visibility:hidden; overflow:hidden; width:0; height:0; font-size:0; line-height:0;} */
+
+.fontBlue{color:#004fce;}
+.blankPage{position:relative;}
+.blankPage::after{content:""; display:inline-block; width:12px; height:12px; margin-left:5px; font-size:0px; background:url('../images/trf_icon.png')-164px -4px no-repeat;}
+.nodata{text-align:center; font-size:1.6rem; color:#777;}
+.nodata::before{content: ""; display: block; width: 52px; height: 52px; margin:15px auto 10px auto; border-radius: 50%; background: rgba(1, 83, 191, 0.2) url(../images/icon_nodata.png)no-repeat 50%;}
+
+
+/*========================================태블릿반응형========================================*/
+@media all and (max-width:1024px){
+	body{word-break:keep-all; font-size:1.4rem; letter-spacing:-0.06em;}
+	.trfSide br{display:none;}
+	
+}/*End*/

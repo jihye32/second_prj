@@ -1,0 +1,398 @@
+@charset "UTF-8";
+
+/* ★★★ rest_area_detail.css ★★★ */
+
+/* ★★★★★ 수정된 부분: topVis help 클래스 스타일 추가/수정 ★★★★★ */
+.topVis.help {
+    /* 이미지가 반복되는 것을 방지 */
+    background-repeat: no-repeat !important; 
+    /* 이미지가 컨테이너를 꽉 채우도록 설정 */
+    background-size: cover !important; 
+    /* 이미지를 중앙에 배치 */
+    background-position: center center !important; 
+}
+
+.lnbMenu { margin: 0; padding: 0; list-style: none; }
+.lnbMenu ul { margin: 0; padding: 0; list-style: none; }
+.lnbMenu li { list-style: none; margin: 0; padding: 0; }
+.lnbMenu li::before, .lnbMenu li::after { content: none !important; }
+
+.lnbMenu > li > a { 
+    display: block; 
+    padding: 14px 15px; /* 좌우 정렬 기준 패딩 */
+    font-size: 16px; 
+    color: #333;
+    font-weight: bold;
+    background-color: #fff;
+    cursor: pointer;
+    position: relative;
+    padding-right: 40px; 
+    border-top: 1px solid #ddd;
+    text-decoration: none;
+}
+.lnbMenu > li:first-child > a { border-top: none; }
+.lnbMenu > li.on > a { background-color: #f9f9f9; color: #0036b8; }
+
+.lnbMenu > li > a::after {
+    content: '▼';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%) scale(0.8);
+    color: #999;
+    transition: transform 0.2s;
+}
+.lnbMenu > li.on > a::after { transform: translateY(-50%) scale(0.8) rotate(180deg); }
+
+
+.lnbMenu .depth2 { 
+    padding: 10px 0; 
+    margin: 0;
+    background-color: #fff;
+    border-top: 1px solid #f0f0f0;
+    display: none;
+}
+.lnbMenu .depth2 li { 
+    position: relative;
+    border-bottom: 1px solid #f0f0f0;
+}
+.lnbMenu .depth2 li:last-child { border-bottom: none; }
+
+
+/* 하위 메뉴 텍스트 링크 (기본 상태) */
+.lnbMenu .depth2 li a { 
+    padding: 8px 15px; /* 깔끔한 정렬 */
+    display: block; 
+    color: #777; 
+    background: none !important; 
+    text-decoration: none;
+}
+
+/* 모든 하위 메뉴 링크의 가상 요소/배경 아이콘 제거 (전체에서 아이콘 제거) */
+.lnbMenu .depth2 li a::before,
+.lnbMenu .depth2 li a::after {
+    content: none !important;
+    background: none !important;
+}
+
+
+/* 선택된 하위 메뉴 스타일 (아이콘과 들여쓰기가 적용될 부분) */
+.lnbMenu .depth2 li.on a { 
+    color: #0036b8; 
+    font-weight: bold;
+    padding-left: 35px !important; /* 아이콘 공간 확보 */
+    position: relative;
+}
+
+/* 선택된 항목 옆에만 아이콘 추가 (요청하신 파란색 'D' 아이콘) */
+/* (주석 처리된 CSS 코드 부분은 제거하거나 주석을 유지하세요. 이 주석 자체가 CSS 문법 오류를 일으키지는 않습니다.) */
+
+
+.pageTitleH3 { font-size: 24px; color: #333; margin: 30px 0 10px; font-weight: bold; border-bottom: 2px solid #ccc; padding-bottom: 10px;}
+.subTitleH3 { font-size: 14px; color: #0036b8; margin: 40px 0 15px; font-weight: bold; }
+
+.comfortable { list-style: none; padding: 0; margin: 20px 0; display: flex; border-top: 1px solid #ccc; border-left: 1px solid #ccc; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); }
+.comfortable li { flex: 1; padding: 15px; border-bottom: 1px solid #ccc; border-right: 1px solid #ccc; text-align: center; }
+.comfortable li .tit { font-weight: bold; color: #0036b8; font-size: 16px; margin-bottom: 15px; }
+.comfortable li .con { font-size: 14px; color: #555; }
+.comfortable li .con ul { list-style: none; padding: 0; margin: 0; }
+.comfortable li .con li { border-bottom: none; padding: 0; margin-bottom: 5px; }
+.comfortable li .tit::before { content: '📌'; display: block; font-size: 30px; margin-bottom: 10px; color: #0036b8; }
+.comfortable .comfor2 .tit::before { content: '📞'; }
+.comfortable .comfor3 .tit::before { content: '☕'; }
+
+.tour_wrap { clear: both; margin-top: 40px; }
+.tour_wrap h3 { 
+    float: left; 
+    width: 33.33%; 
+    text-align: center; 
+    border-bottom: 2px solid #ccc; 
+    font-size: 18px; 
+    font-weight: normal; 
+    margin: 0; 
+    background: none !important; /* 🚨 잔상 제거 */
+}
+.tour_wrap h3 a { 
+    display: block; 
+    padding: 12px 0; 
+    color: #333; 
+    text-decoration: none; 
+    background: none !important; /* 🚨 잔상 제거 */
+    border: none !important; /* 추가 경계선 제거 */
+}
+.tour_wrap h3 a.active { 
+    color: #0036b8; 
+    border-bottom: 2px solid #0036b8; 
+    margin-bottom: -2px; 
+    font-weight: bold; 
+    background: none !important; 
+}
+
+.tour_list { clear: both; padding-top: 20px; border-top: 1px solid #f0f0f0; display: none; }
+.tour_list.on { display: block; }
+.tour_list h4 { display: none; } /* 내부 h4 숨김 */
+
+
+/* 탭 내용 리스트 스타일 (원본 복원) */
+.tour_list ul { list-style: none; padding: 0; margin: 0; }
+.tour_list ul li { overflow: hidden; margin-bottom: 30px; border-bottom: 1px dashed #eee; padding-bottom: 20px; }
+.tour_list ul li:last-child { border-bottom: none; }
+.tour_list ul li .img { float: left; width: 30%; margin-right: 20px; } 
+.tour_list ul li .img img { width: 100%; height: auto; display: block; }
+.tour_list ul li dl { float: left; width: 65%; }
+.tour_list ul li dt { font-size: 16px; font-weight: bold; margin-bottom: 5px; color: #0036b8; }
+.tour_list ul li dd { font-size: 14px; color: #555; line-height: 1.5; }
+
+
+.tblTy01 table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.tblTy01 th, .tblTy01 td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+.tblTy01 thead th { background-color: #f9f9f9; font-weight: bold; color: #333; }
+
+.review-page-wrap {
+    padding: 30px 0;
+    font-family: Arial, sans-serif;
+    max-width: 850px; /* ★★★ 중앙 집중형을 위한 최대 너비 설정 ★★★ */
+    margin: 0 auto;  /* ★★★ 페이지 가운데 정렬 ★★★ */
+}
+
+/* ★ 리뷰 요약 영역 */
+.review-summary-header {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+.review-summary {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+.score-box {
+    text-align: center;
+    padding: 20px 0; /* 패딩 조정 */
+    /* border-right: 1px solid #eee; */ /* ★★★ 세로 구분선 제거 ★★★ */
+}
+.score-box .rating-score {
+    font-size: 36px;
+    font-weight: bold;
+    color: #315dff; /* 파란색 별점 */
+}
+.score-box .review-count {
+    font-size: 14px;
+    color: #999;
+    margin-top: 5px;
+}
+.satisfaction-box {
+    display: flex;
+    flex-direction: column;
+}
+.star-rating {
+    color: gold;
+    font-size: 20px;
+}
+.satisfaction-text {
+    font-size: 16px;
+    color: #333;
+    margin-top: 5px;
+}
+
+/* ★ 리뷰 필터 및 액션 버튼 */
+.review-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.review-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.review-filter-group select {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    appearance: none;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><path fill='%23666' d='M8 12L3 7h10z'/></svg>") no-repeat right 10px center;
+    background-size: 10px;
+    padding-right: 25px;
+    cursor: pointer;
+}
+.review-filter-group input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.write-button {
+    padding: 10px 20px;
+    background-color: #5c6fff; /* 이미지의 보라색 버튼 */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.sort-by-select {
+    padding: 8px 10px;
+    border: none;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+}
+
+/* ★ 개별 리뷰 항목 */
+.review-list {
+    list-style: none;
+    padding: 0;
+}
+.review-item {
+    display: flex;
+    padding: 25px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.review-user-info {
+    flex: 0 0 120px; /* ★★★ 작성자 정보 영역 너비 살짝 줄임 ★★★ */
+    font-size: 14px;
+    color: #666;
+}
+.review-content-wrap {
+    flex-grow: 1;
+}
+.review-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.review-meta .star-rating {
+    font-size: 16px;
+}
+.review-text {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+.review-photo {
+    max-width: 150px;
+    height: auto;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.review-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ★ 페이지네이션 */
+.pagination {
+    display: flex;
+    justify-content: center; /* ★★★ 가운데 정렬 ★★★ */
+    margin-top: 30px;
+    list-style: none;
+    padding: 0;
+}
+.pagination li {
+    margin: 0 5px;
+}
+.pagination a {
+    display: block;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #555;
+}
+.pagination a:hover,
+.pagination .active a {
+    background-color: #315dff;
+    color: white;
+    border-color: #315dff;
+}
+
+ .login_wrap_inner {
+        width: 100%; 
+        border: 1px solid #ddd;
+        border-top: 2px solid #0036b8; /* 상단 포인트 컬러 */
+        padding: 40px 0;
+        background: #fff;
+        box-sizing: border-box;
+    }
+
+/* ★★★★★ 추가된 부분: Footer 스타일 ★★★★★ */
+footer {
+    background: #444; /* 배경색 지정 (기존 스타일 가정) */
+    color: #fff;
+    font-size: 14px;
+    padding: 20px 0;
+    margin-top: 40px; /* 본문과 분리 */
+}
+
+.ftCont {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px 0;
+}
+
+.ftCont h5 {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+    padding: 0 0 10px 0;
+    background-repeat: no-repeat;
+    background-position: left center;
+    padding-left: 60px; /* 로고 공간 확보 */
+    height: 40px; /* 로고 높이 */
+    line-height: 40px;
+}
+
+.ftCont address {
+    display: flex;
+    align-items: center;
+    font-style: normal;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+.ftCont address span, .ftCont address small {
+    display: block;
+    color: #ccc;
+}
+
+.footTel {
+    text-align: right;
+}
+
+.footTel strong {
+    font-size: 24px;
+    display: block;
+    line-height: 1;
+}
+
+.mobileTel {
+    display: none; /* 데스크톱에서는 숨김 (모바일에서만 보인다고 가정) */
+}
+/* 모바일 뷰 스타일 (필요시 추가) */
+@media (max-width: 768px) {
+    .ftCont {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .ftCont address {
+        flex-direction: column;
+        text-align: center;
+    }
+    .ftCont address div {
+        padding-left: 0 !important;
+        margin-top: 10px;
+    }
+    .mobileTel {
+        display: block;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .footTel {
+        display: none; /* 모바일에서는 숨김 */
+    }
+}

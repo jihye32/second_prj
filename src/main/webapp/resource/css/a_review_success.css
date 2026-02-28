@@ -1,0 +1,156 @@
+@charset "UTF-8";
+
+.lnbMenu { margin: 0; padding: 0; list-style: none; }
+.lnbMenu ul { margin: 0; padding: 0; list-style: none; }
+.lnbMenu li { list-style: none; margin: 0; padding: 0; }
+.lnbMenu li::before, .lnbMenu li::after { content: none !important; }
+
+.lnbMenu > li > a { 
+    display: block; 
+    padding: 14px 15px; /* 좌우 정렬 기준 패딩 */
+    font-size: 16px; 
+    color: #333;
+    font-weight: bold;
+    background-color: #fff;
+    cursor: pointer;
+    position: relative;
+    padding-right: 40px; 
+    border-top: 1px solid #ddd;
+    text-decoration: none;
+}
+.lnbMenu > li:first-child > a { border-top: none; }
+.lnbMenu > li.on > a { background-color: #f9f9f9; color: #0036b8; }
+
+.lnbMenu > li > a::after {
+    content: '▼';
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%) scale(0.8);
+    color: #999;
+    transition: transform 0.2s;
+}
+.lnbMenu > li.on > a::after { transform: translateY(-50%) scale(0.8) rotate(180deg); }
+
+
+/* 하위 메뉴 영역 */
+.lnbMenu .depth2 { 
+    padding: 10px 0; 
+    margin: 0;
+    background-color: #fff;
+    border-top: 1px solid #f0f0f0;
+    display: none;
+}
+.lnbMenu .depth2 li { 
+    position: relative;
+    border-bottom: 1px solid #f0f0f0;
+}
+.lnbMenu .depth2 li:last-child { border-bottom: none; }
+
+
+/* 하위 메뉴 텍스트 링크 (기본 상태) */
+.lnbMenu .depth2 li a { 
+    padding: 8px 15px; /* 깔끔한 정렬 */
+    display: block; 
+    color: #777; 
+    background: none !important; 
+    text-decoration: none;
+}
+
+/* 모든 하위 메뉴 링크의 가상 요소/배경 아이콘 제거 (전체에서 아이콘 제거) */
+.lnbMenu .depth2 li a::before,
+.lnbMenu .depth2 li a::after {
+    content: none !important;
+    background: none !important;
+}
+
+
+/* 선택된 하위 메뉴 스타일 (아이콘과 들여쓰기가 적용될 부분) */
+.lnbMenu .depth2 li.on a { 
+    color: #0036b8; 
+    font-weight: bold;
+    padding-left: 35px !important; /* 아이콘 공간 확보 */
+    position: relative;
+}
+
+/* 선택된 항목 옆에만 아이콘 추가 (요청하신 파란색 'D' 아이콘) */
+.lnbMenu .depth2 li.on a::before {
+    content: ''; 
+    display: block;
+    width: 20px;
+    height: 20px;
+    background: url('http://www.ggex.co.kr/resource/images/bullet_blue_dot.png') no-repeat center center; 
+    background-size: contain;
+    position: absolute;
+    left: 10px; /* 아이콘 시작 위치 조정 */
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.pageTitleH3 { font-size: 24px; color: #333; margin: 30px 0 10px; font-weight: bold; padding-bottom: 10px;}
+
+.success-message-wrap {
+    /* 화면 중앙 배치 및 배경 설정 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 400px; /* 임의의 높이 설정 */
+    background-color: #fcfcfc; /* 배경색을 살짝 밝게 */
+    text-align: center;
+    padding: 50px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* 약간의 그림자 */
+    max-width: 600px; /* 최대 너비 제한 */
+    margin: 50px auto; /* 중앙 배치 */
+    border-radius: 8px;
+}
+
+/* ★ 아이콘 스타일 */
+.success-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #bfa17c; /* 이미지의 베이지/갈색 톤 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+}
+.success-icon-box::before {
+    /* 체크 표시 (✓) 아이콘 */
+    content: '✓'; 
+    font-size: 30px;
+    color: white;
+    font-weight: bold;
+}
+
+/* ★ 메시지 스타일 */
+.success-message {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+/* ★ 돌아가기 버튼 스타일 */
+.return-button {
+    padding: 12px 40px;
+    background-color: #bfa17c; /* 이미지의 버튼 갈색 톤 */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    text-decoration: none; /* <a> 태그 사용 시 밑줄 제거 */
+    display: inline-block;
+    transition: background-color 0.2s;
+}
+.return-button:hover {
+    background-color: #a3896b;
+}
+
+/* 기존 CSS 환경에서 폰트 패밀리 통일 */
+.success-message-wrap {
+    font-family: inherit; 
+}
